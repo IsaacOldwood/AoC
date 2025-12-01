@@ -29,3 +29,26 @@ for inst in instructions:
         password += 1
 
 print(password)
+
+# Part 2
+
+password = 0
+dial = 50
+for inst in instructions:
+    direction = inst[0]
+    count = int(inst[1:])
+
+    for _ in range(0, count):
+        new_dial = instruction_map[direction](dial)
+        if new_dial == -1:
+            dial = 99
+        elif new_dial == 100:
+            dial = 0
+        else:
+            dial = new_dial
+
+        if dial == 0:
+            password += 1
+
+
+print(password)
